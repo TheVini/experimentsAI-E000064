@@ -1,0 +1,21 @@
+{
+  "title": "E000064: Rules of a memory file in Portuguese or in English: token cost and rule following of a local 7B model, a measured replication in pt-BR with two independent wordings",
+  "upload_type": "dataset",
+  "description": "A Portuguese-speaking user who writes the rules of a memory file in Portuguese pays in tokens and maybe in behaviour. We gave a local 4-bit 7B model (Qwen2.5-7B-Instruct) nine checkable rules in English or in two Portuguese wordings and asked 72 questions in Portuguese that invite a violation of one rule (4320 answers over 5 file layouts). The Portuguese files had 34% and 37% more tokens. The rules were followed in 82.5% of answers in English and 74.7% and 78.1% in the two wordings (losses of 7.8 pp, interval 2.8 to 13.1, and 4.4 pp, interval -2.5 to 13.1); the two wordings differed by 3.3 pp. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "Portuguese",
+    "memory files",
+    "rules",
+    "token cost",
+    "Qwen2.5"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28"
+}

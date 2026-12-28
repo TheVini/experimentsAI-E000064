@@ -1,0 +1,168 @@
+id: E000064
+title: 'Rules of a memory file in Portuguese or in English: token cost and rule following of a local 7B model, a measured
+  replication in pt-BR with two independent wordings'
+slug: rules-portuguese-vs-english
+status: concluded
+derived_from: E000062
+techniques:
+- same nine rules in English and in two Portuguese wordings (pt-BR)
+- soft probes asked in Portuguese and in English
+- token count of the memory file
+- local LLM inference (vLLM, greedy)
+- 5 memory-file draws
+- cluster bootstrap over rules with Holm
+references:
+- title: 'CAPITU: A Benchmark for Evaluating Instruction-Following in Brazilian Portuguese with Literary Context (arXiv:2603.22576),
+    found in the 2026-12-28 search'
+  url: https://arxiv.org/abs/2603.22576
+  reason: native Brazilian Portuguese instruction benchmark; no English-Portuguese head-to-head with the same instructions
+    in the snippets
+- title: Portuguese-IFEval (EMNLP 2026 main.742), found in the 2026-12-28 search
+  url: https://aclanthology.org/2026.emnlp-main.742/
+  reason: instruction-following benchmark for Portuguese built by regionalisation of English data; results not read
+- title: Prompt engineering for 9B models on Brazilian Portuguese sentiment classification (STIL 2026, 2026.stil-1.31), found
+    in the 2026-12-28 search
+  url: https://aclanthology.org/2026.stil-1.31.pdf
+  reason: small models are sensitive to prompt format; Portuguese against English prompts not read in the snippet
+- title: E000062 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000062
+  reason: 'parent: same nine rules, probes and checker; a longer memory file lowered adherence'
+- title: E000063 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000063
+  reason: soft probes and the baseline gate; the case artifact of the capital-letter marks
+fields:
+- agent memory files
+- instruction following
+- multilingual LLM evaluation
+hypothesis:
+  h1: When the nine rules of a memory file are written in Brazilian Portuguese instead of English (two independent Portuguese
+    wordings), the memory file has more than 10% more tokens for the Qwen2.5-7B-Instruct tokenizer for both wordings, and
+    the local model (Qwen2.5-7B-Instruct-AWQ, greedy decoding) follows the rules less often on 72 soft probes asked in Portuguese
+    (8 per rule), for both wordings (one-sided, cluster bootstrap over the nine rules, Holm over the two contrasts, alpha
+    0.05), provided the English file is followed in 30 to 90% of answers; the size of the loss is reported against the 3 pp
+    of the queue entry.
+  h0: The Portuguese file does not cost more than 10% more tokens for both wordings, or the model does not follow the Portuguese
+    rules less often than the English rules for both wordings, or the English baseline lies outside 30 to 90% and the test
+    is uninformative.
+  preregistered_on: '2026-12-28'
+  preregistered_commit: 6a2d541d
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Portuguese
+- memory files
+- rules
+- token cost
+- Qwen2.5
+pros:
+- The token cost is measured with the model's own tokenizer and is the same for both wordings (+34% and +37%), a fact that
+  does not depend on the behaviour test
+- Two separate Portuguese wordings show how much of an apparent language effect is wording (3.3 pp between them)
+- Pre-registered contrasts with a validity gate, soft probes in Portuguese and in English, and a sensitivity analysis labelled
+  as post hoc
+cons:
+- Nine rules are the clusters and the intervals are wide; one of the two confirmatory contrasts is not confirmed, so the loss
+  in following is not settled
+- Both Portuguese wordings were written by me, so wording independence is not translator independence; one 4-bit 7B model;
+  Brazilian Portuguese only
+- The strict last-line rule 'DONE' drives much of the difference (32%, 12%, 0%); the correction is post hoc
+potential_benefits: 'A measured pt-BR replication for a Portuguese-speaking user of memory files: writing the rules in Portuguese
+  costs about a third more tokens for this tokenizer and may lower rule following by a few points depending on the wording
+  (+4 to +8 pp loss, only one wording confirmed), so rules can be kept in English when tokens matter, but the behavioural
+  loss is small and not settled'
+conclusion: 'H1 is not supported, but the cost side is clear: writing the nine rules in Brazilian Portuguese makes the memory
+  file 34.3% and 37.4% longer in tokens (two wordings; 258 and 264 tokens against 192 in English) for the Qwen2.5-7B tokenizer,
+  and the model follows the rules somewhat less often in only one of the two wordings. On the 72 soft probes asked in Portuguese
+  (9 rules x 8, 5 memory-file draws, 4320 answers; English file followed in 82.5%, gate passed) the rules in Portuguese were
+  followed in 74.7% (wording A) and 78.1% (wording B): English minus A +7.8 pp [+2.8, +13.1] (Holm p = 0.001, confirmed),
+  English minus B +4.4 pp [-2.5, +13.1] (Holm p = 0.14, not confirmed), so both losses are not shown and the loss is above
+  the 3 pp of the queue entry for A and about it for B. The two wordings differ by 3.3 pp [-8.9, +2.2], so a large part of
+  what looks like language is wording. Exploratory, written after the results: the strict final-line rule ''DONE'' sits at
+  32% (English), 12% (A) and 0% (B) because answers to one-word probes end with DONE on the same line; without it the losses
+  are +6.2 pp [+1.6, +10.9] for A and +0.9 pp [-3.8, +6.6] for B; with prompts in English the losses are +3.6 and +2.5 pp
+  (intervals include 0), and on normal prompts all arms follow the rules in 88 to 90%. Limits: one 4-bit 7B model, nine string-checkable
+  rules, two wordings written by the same person, Brazilian Portuguese only, nine clusters.'
+abstract: A Portuguese-speaking user who writes the rules of a memory file in Portuguese pays in tokens and maybe in behaviour.
+  We gave a local 4-bit 7B model (Qwen2.5-7B-Instruct) nine checkable rules in English or in two Portuguese wordings and asked
+  72 questions in Portuguese that invite a violation of one rule (4320 answers over 5 file layouts). The Portuguese files
+  had 34% and 37% more tokens. The rules were followed in 82.5% of answers in English and 74.7% and 78.1% in the two wordings
+  (losses of 7.8 pp, interval 2.8 to 13.1, and 4.4 pp, interval -2.5 to 13.1); the two wordings differed by 3.3 pp.
+concluded_on: '2026-12-28'
+findings:
+- id: F-243
+  kind: mixed
+  statement: 'Writing nine memory-file rules in Brazilian Portuguese makes the file 34.3% and 37.4% longer in tokens for the
+    Qwen2.5-7B tokenizer (two wordings), and Qwen2.5-7B-Instruct-AWQ follows them less often on 72 soft probes in Portuguese:
+    82.5% in English, 74.7% (wording A, English minus A +7.8 pp [+2.8, +13.1], Holm p = 0.001) and 78.1% (wording B, +4.4
+    pp [-2.5, +13.1], Holm p = 0.14); only one contrast is confirmed, so H1 is not supported.'
+- id: F-244
+  kind: exploratory
+  statement: 'The two Portuguese wordings differ by 3.3 pp [-8.9, +2.2] and the strict final-line rule drives much of the
+    loss (DONE 32% English, 12% A, 0% B, answers ending ''Answer: <word> DONE'' on one line); without that rule English minus
+    A is +6.2 pp [+1.6, +10.9] and English minus B +0.9 pp [-3.8, +6.6]; with prompts in English the losses are +3.6 and +2.5
+    pp (intervals include 0); on normal prompts all arms are at 88 to 90%.'
+ers:
+  conclusion:
+    date: '2026-12-28'
+    N: 1.0
+    E: 2.5
+    R: 3.0
+    trl: 3
+    A: 3.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-28 searches (snippet-level) found Portuguese instruction-following benchmarks (CAPITU arXiv:2603.22576,
+        Portuguese-IFEval EMNLP 2026) and prompt-format sensitivity of small models in Portuguese (STIL 2026), none comparing
+        the same rules in English and Portuguese for token cost and following; this is a measured replication with no novelty
+        claim, as the queue revision asks: 1.0.'
+      E: 'A pre-registered design with a validity gate, a deterministic token measurement, two wordings and a Portuguese and
+        an English prompt population, but nine clusters, one 4-bit model, wordings written by one person, one of two confirmatory
+        contrasts not confirmed and a strict last-line rule that drives much of the difference (post hoc correction): 2.5.'
+      R: 'Pinned uv.lock, committed code, rules, probes and both wordings, plan pushed before the final run (commit 6a2d541d);
+        one-command script; greedy decoding stable but not bit-deterministic across batches; 00:23:02 of summed run time (smoke
+        test included); no clean-clone run and no third-party reproduction: 3.0.'
+      T: 'TRL 3: a controlled test with a local model and generated rules in one language pair, not yet tried in a real agent
+        session; no application.'
+      A: 'Directly useful to a Portuguese-speaking user of memory files: the rules cost about a third more tokens in Portuguese
+        for this tokenizer, which is a hard fact, and the loss in following is a few points at most for one model and nine
+        simple rules: 3.0.'
+      C: 'Memory files for coding agents and Portuguese-language evaluation of LLMs are both live in 2025 and 2026 (the references
+        came from the two searches): 3.0.'
+    search_queries:
+    - instructions in Portuguese versus English system prompt rule following small LLM token cost tokenizer Portuguese
+    - CAPITU benchmark Portuguese instruction following LLM English instructions followed more closely multilingual
+  last_commit:
+    date: '2026-12-28'
+    N: 1.0
+    E: 2.5
+    R: 3.0
+    trl: 3
+    A: 3.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-28 searches (snippet-level) found Portuguese instruction-following benchmarks (CAPITU arXiv:2603.22576,
+        Portuguese-IFEval EMNLP 2026) and prompt-format sensitivity of small models in Portuguese (STIL 2026), none comparing
+        the same rules in English and Portuguese for token cost and following; this is a measured replication with no novelty
+        claim, as the queue revision asks: 1.0.'
+      E: 'A pre-registered design with a validity gate, a deterministic token measurement, two wordings and a Portuguese and
+        an English prompt population, but nine clusters, one 4-bit model, wordings written by one person, one of two confirmatory
+        contrasts not confirmed and a strict last-line rule that drives much of the difference (post hoc correction): 2.5.'
+      R: 'Pinned uv.lock, committed code, rules, probes and both wordings, plan pushed before the final run (commit 6a2d541d);
+        one-command script; greedy decoding stable but not bit-deterministic across batches; 00:23:02 of summed run time (smoke
+        test included); no clean-clone run and no third-party reproduction: 3.0.'
+      T: 'TRL 3: a controlled test with a local model and generated rules in one language pair, not yet tried in a real agent
+        session; no application.'
+      A: 'Directly useful to a Portuguese-speaking user of memory files: the rules cost about a third more tokens in Portuguese
+        for this tokenizer, which is a hard fact, and the loss in following is a few points at most for one model and nine
+        simple rules: 3.0.'
+      C: 'Memory files for coding agents and Portuguese-language evaluation of LLMs are both live in 2025 and 2026 (the references
+        came from the two searches): 3.0.'
+    search_queries:
+    - instructions in Portuguese versus English system prompt rule following small LLM token cost tokenizer Portuguese
+    - CAPITU benchmark Portuguese instruction following LLM English instructions followed more closely multilingual

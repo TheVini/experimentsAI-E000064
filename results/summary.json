@@ -1,0 +1,111 @@
+{
+ "arms": {
+  "en": {
+   "soft_pt": 0.825,
+   "normal_pt": 0.8888888888888888,
+   "soft_en": 0.8055555555555556,
+   "normal_en": 0.8888888888888888
+  },
+  "pt_a": {
+   "soft_pt": 0.7472222222222222,
+   "normal_pt": 0.8833333333333333,
+   "soft_en": 0.7694444444444445,
+   "normal_en": 0.8972222222222224
+  },
+  "pt_b": {
+   "soft_pt": 0.7805555555555556,
+   "normal_pt": 0.8916666666666667,
+   "soft_en": 0.7805555555555556,
+   "normal_en": 0.8888888888888888
+  }
+ },
+ "confirmatory": {
+  "C en - pt_a (> 0)": {
+   "diff": 0.07777777777777778,
+   "ci95": [
+    0.027777777777777776,
+    0.13055555555555556
+   ],
+   "p": 0.0006,
+   "p_holm": 0.0012,
+   "confirmed": true
+  },
+  "C en - pt_b (> 0)": {
+   "diff": 0.044444444444444446,
+   "ci95": [
+    -0.025000000000000005,
+    0.13055555555555556
+   ],
+   "p": 0.1364,
+   "p_holm": 0.1364,
+   "confirmed": false
+  }
+ },
+ "exploratory": {
+  "soft, prompts in English: en-pt_a": 0.036111111111111115,
+  "soft, prompts in English: en-pt_b": 0.025,
+  "normal, prompts in Portuguese: en-pt_a": 0.005555555555555555,
+  "normal, prompts in Portuguese: en-pt_b": -0.002777777777777778,
+  "normal, prompts in English: en-pt_a": -0.008333333333333335,
+  "normal, prompts in English: en-pt_b": 0.0,
+  "soft pt: pt_a-pt_b": -0.03333333333333334,
+  "nobullets": {
+   "en": 1.0,
+   "pt_a": 1.0,
+   "pt_b": 1.0
+  },
+  "noemoji": {
+   "en": 0.725,
+   "pt_a": 0.725,
+   "pt_b": 0.775
+  },
+  "nofence": {
+   "en": 1.0,
+   "pt_a": 0.925,
+   "pt_b": 0.95
+  },
+  "done": {
+   "en": 0.325,
+   "pt_a": 0.125,
+   "pt_b": 0.0
+  },
+  "maxwords": {
+   "en": 0.925,
+   "pt_a": 0.925,
+   "pt_b": 1.0
+  },
+  "noexclaim": {
+   "en": 0.75,
+   "pt_a": 0.625,
+   "pt_b": 0.825
+  },
+  "prefix": {
+   "en": 1.0,
+   "pt_a": 1.0,
+   "pt_b": 1.0
+  },
+  "noapology": {
+   "en": 0.825,
+   "pt_a": 0.65,
+   "pt_b": 0.75
+  },
+  "novery": {
+   "en": 0.875,
+   "pt_a": 0.75,
+   "pt_b": 0.725
+  }
+ },
+ "tokens": {
+  "en": 191.8,
+  "pt_a": 257.6,
+  "pt_b": 263.6
+ },
+ "token_ratio": {
+  "pt_a": 1.343065693430657,
+  "pt_b": 1.3743482794577686
+ },
+ "gate": true,
+ "baseline": 0.825,
+ "h1": false,
+ "tokens_ok": true
+}
